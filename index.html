@@ -1,1 +1,161 @@
-HELLOW WORLD
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Personal Github Page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- 步驟2：ColorHunt 配色（奶油白 + 深藍 + 霧灰） -->
+<style>
+    body {
+        margin: 0;
+        font-family: "Helvetica Neue", Arial, sans-serif;
+        background: #f5f5f5; /* light gray */
+        color: #1f1f1f;
+        overflow-x: hidden;
+    }
+
+    .header {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #1E3D59; /* 深藍 */
+        color: white;
+        text-align: center;
+        position: relative;
+    }
+
+    h1 {
+        font-size: 3.2rem;
+        letter-spacing: 2px;
+        margin: 0;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+        font-weight: 300;
+    }
+
+    .content {
+        max-width: 800px;
+        padding: 40px;
+        margin: auto;
+        font-size: 1.1rem;
+        line-height: 1.8rem;
+    }
+
+    .btn {
+        margin-top: 20px;
+        padding: 12px 25px;
+        background: #F5F0E3;
+        color: #1E3D59;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+    .btn:hover {
+        background: #ffffff;
+    }
+
+    /* 星空背景 Canvas */
+    #bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+    }
+
+</style>
+
+<!-- 步驟3：jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- 步驟4：Three.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+</head>
+<body>
+
+<!-- 頭區 + 3D 星空背景 -->
+<div class="header">
+    <canvas id="bg"></canvas>
+
+    <h1>Welcome to My Page</h1>
+    <h2>Minimal • Clean • Western Style</h2>
+
+    <a class="btn" href="#about">Explore More</a>
+</div>
+
+<!-- 內容區 -->
+<div id="about" class="content">
+    <h2>About Me</h2>
+    <p>
+        Hi! This is my personal GitHub homepage.  
+        I enjoy clean UI design, European/American minimal aesthetics, and interactive web elements.  
+        Scroll down and explore the 3D background above — it’s powered by Three.js.
+    </p>
+</div>
+
+<!-- 步驟4：Three.js 3D 星空背景 -->
+<script>
+    const canvas = document.getElementById("bg");
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ canvas });
+
+    renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    camera.position.z = 30;
+
+    // 星星
+    function addStar() {
+        const geometry = new THREE.SphereGeometry(0.15, 24, 24);
+        const material = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        const star = new THREE.Mesh(geometry, material);
+
+        const [x, y, z] = Array(3)
+            .fill()
+            .map(() => THREE.MathUtils.randFloatSpread(100));
+
+        star.position.set(x, y, z);
+        scene.add(star);
+    }
+
+    Array(300).fill().forEach(addStar);
+
+    // 3D 球體（星球）
+    const sphereGeom = new THREE.SphereGeometry(8, 32, 32);
+    const sphereMat = new THREE.MeshStandardMaterial({
+        color: 0x8aaae5,
+        roughness: 0.4,
+        metalness: 0.3
+    });
+    const sphere = new THREE.Mesh(sphereGeom, sphereMat);
+    sphere.position.z = -20;
+    scene.add(sphere);
+
+    const light = new THREE.PointLight(0xffffff, 1);
+    light.position.set(20, 20, 20);
+    scene.add(light);
+
+    function animate() {
+        requestAnimationFrame(animate);
+        sphere.rotation.y += 0.003;
+        renderer.render(scene, camera);
+    }
+    animate();
+
+    // 視窗大小改變
+    window.addEventListener("resize", () => {
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+    });
+</script>
+
+</body>
+</html>
+
